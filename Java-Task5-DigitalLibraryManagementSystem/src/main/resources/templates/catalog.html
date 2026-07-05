@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library</div>
+    <div>
+        <a th:href="@{/user/dashboard}">Dashboard</a>
+        <a th:href="@{/user/catalog}">Browse Catalogue</a>
+        <a th:href="@{/user/contact}">Contact Admin</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Book Catalogue</h1>
+
+    <div class="alert alert-success" th:if="${param.message}" th:text="${param.message}"></div>
+
+    <div class="card">
+        <form th:action="@{/user/catalog}" method="get" style="display:flex; gap:10px;">
+            <input type="text" name="keyword" placeholder="Search by title or author..." th:value="${keyword}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Available</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.title}"></td>
+                <td th:text="${book.author}"></td>
+                <td th:text="${book.category}"></td>
+                <td th:text="${book.availableQuantity} + ' / ' + ${book.totalQuantity}"></td>
+                <td>
+                    <form th:if="${book.availableQuantity > 0}" th:action="@{/user/issue/{id}(id=${book.id})}" method="post" style="display:inline;">
+                        <button type="submit">Issue</button>
+                    </form>
+                    <form th:unless="${book.availableQuantity > 0}" th:action="@{/user/reserve/{id}(id=${book.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-secondary">Reserve (Advance Booking)</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(books)}">
+                <td colspan="5">No books found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

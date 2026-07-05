@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Form - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library — Admin</div>
+    <div>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/books}">Manage Books</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container" style="max-width: 500px;">
+    <div class="card">
+        <h2 th:text="${book.id != null ? 'Edit Book' : 'Add New Book'}"></h2>
+
+        <form th:action="${book.id != null} ? @{/admin/books/edit/{id}(id=${book.id})} : @{/admin/books/add}" method="post">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" name="title" th:value="${book.title}" required>
+            </div>
+            <div class="form-group">
+                <label>Author</label>
+                <input type="text" name="author" th:value="${book.author}" required>
+            </div>
+            <div class="form-group">
+                <label>ISBN</label>
+                <input type="text" name="isbn" th:value="${book.isbn}" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" th:value="${book.category}" required>
+            </div>
+            <div class="form-group">
+                <label>Total Quantity</label>
+                <input type="number" name="totalQuantity" th:value="${book.totalQuantity}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label>Available Quantity</label>
+                <input type="number" name="availableQuantity" th:value="${book.availableQuantity}" min="0" required>
+            </div>
+            <button type="submit">Save Book</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

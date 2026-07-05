@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Issued Books - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library — Admin</div>
+    <div>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/books}">Manage Books</a>
+        <a th:href="@{/admin/issued}">Issued Books / Fines</a>
+        <a th:href="@{/admin/members}">Members</a>
+        <a th:href="@{/admin/messages}">Queries</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Issued Books, Reservations &amp; Fines</h1>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${records}">
+                <td th:text="${r.book.title}"></td>
+                <td th:text="${r.user.name} + ' (' + ${r.user.email} + ')'"></td>
+                <td th:text="${r.issueDate}"></td>
+                <td th:text="${r.dueDate}"></td>
+                <td th:text="${r.returnDate} ?: '-'"></td>
+                <td>
+                    <span class="badge badge-success" th:if="${r.status.name() == 'ISSUED'}">Issued</span>
+                    <span class="badge badge-info" th:if="${r.status.name() == 'RETURNED'}">Returned</span>
+                    <span class="badge badge-warning" th:if="${r.status.name() == 'RESERVED'}">Reserved</span>
+                </td>
+                <td>
+                    <span th:if="${r.fineAmount > 0}"
+                          th:text="'Rs. ' + ${r.fineAmount} + (r.finePaid ? ' (Paid)' : ' (Unpaid)')"></span>
+                    <span th:unless="${r.fineAmount > 0}">-</span>
+                </td>
+                <td>
+                    <form th:if="${r.fineAmount > 0 and !r.finePaid}"
+                          th:action="@{/admin/issued/mark-fine-paid/{id}(id=${r.id})}" method="post">
+                        <button type="submit">Mark Fine Paid</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(records)}">
+                <td colspan="8">No records yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

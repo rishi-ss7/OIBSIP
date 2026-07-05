@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Dashboard - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library</div>
+    <div>
+        <a th:href="@{/user/dashboard}">Dashboard</a>
+        <a th:href="@{/user/catalog}">Browse Catalogue</a>
+        <a th:href="@{/user/contact}">Contact Admin</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Welcome, <span th:text="${user.name}"></span> 👋</h1>
+
+    <div class="card">
+        <h2>My Issued Books</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Fine</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="record : ${myIssuedBooks}">
+                <td th:text="${record.book.title}"></td>
+                <td th:text="${record.issueDate}"></td>
+                <td th:text="${record.dueDate}"></td>
+                <td>
+                    <span class="badge badge-success" th:if="${record.status.name() == 'ISSUED'}">Issued</span>
+                    <span class="badge badge-info" th:if="${record.status.name() == 'RETURNED'}">Returned</span>
+                    <span class="badge badge-warning" th:if="${record.status.name() == 'RESERVED'}">Reserved</span>
+                </td>
+                <td>
+                    <span th:if="${record.fineAmount > 0}" th:text="'Rs. ' + ${record.fineAmount} + (record.finePaid ? ' (Paid)' : ' (Unpaid)')"></span>
+                    <span th:unless="${record.fineAmount > 0}">-</span>
+                </td>
+                <td>
+                    <form th:if="${record.status.name() == 'ISSUED'}" th:action="@{/user/return/{id}(id=${record.id})}" method="post">
+                        <button type="submit">Return</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(myIssuedBooks)}">
+                <td colspan="6">You have not issued any books yet. <a th:href="@{/user/catalog}">Browse the catalogue</a>.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

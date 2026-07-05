@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Library Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library</div>
+    <div>
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/register}">Register</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Welcome to the Digital Library Management System</h1>
+    <p>Browse the catalogue, issue and return books, reserve unavailable titles, and manage everything online.</p>
+    <a class="btn" th:href="@{/register}">Get Started</a>
+    <a class="btn btn-secondary" th:href="@{/login}">I already have an account</a>
+</div>
+
+<footer>Oasis Infobyte SIP &mdash; Java Development Track &mdash; Task 5</footer>
+</body>
+</html>

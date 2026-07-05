@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="brand">📚 Digital Library — Admin</div>
+    <div>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/books}">Manage Books</a>
+        <a th:href="@{/admin/issued}">Issued Books / Fines</a>
+        <a th:href="@{/admin/members}">Members</a>
+        <a th:href="@{/admin/messages}">Queries</a>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Welcome, <span th:text="${admin.name}"></span></h1>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="number" th:text="${totalBooks}"></div>
+            <div>Total Books</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" th:text="${totalIssued}"></div>
+            <div>Currently Issued</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" th:text="${totalReservations}"></div>
+            <div>Active Reservations</div>
+        </div>
+        <div class="stat-box">
+            <div class="number" th:text="${totalMembers}"></div>
+            <div>Registered Members</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Quick Actions</h2>
+        <a class="btn" th:href="@{/admin/books/add}">+ Add New Book</a>
+        <a class="btn btn-secondary" th:href="@{/admin/issued}">View Issued Books</a>
+        <a class="btn btn-secondary" th:href="@{/admin/members}">View Members</a>
+    </div>
+</div>
+</body>
+</html>
